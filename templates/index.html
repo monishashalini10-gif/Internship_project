@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NMS SERMATHAI VASAN COLLEGE Student Management System</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --sidebar-bg: #0f172a;
+            --sidebar-hover: #1e293b;
+            --accent-primary: #4f46e5;
+            --accent-hover: #4338ca;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; }
+        .app-container { display: flex; flex: 1; width: 100%; }
+
+        /* Left Sidebar Nav Component */
+        .sidebar { width: 260px; background-color: var(--sidebar-bg); color: #fff; padding: 25px 15px; display: flex; flex-direction: column; position: fixed; height: calc(100vh - 40px); }
+        .sidebar-brand { font-size: 16px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 40px; padding-left: 10px; color: #f8fafc; border-bottom: 1px solid var(--sidebar-hover); padding-bottom: 15px; line-height: 1.4; }
+        .sidebar-brand span { color: #818cf8; display: block; font-size: 13px; font-weight: 500; }
+        .tab-btn { background: none; border: none; color: #94a3b8; text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 500; cursor: pointer; border-radius: 8px; transition: all 0.2s; margin-bottom: 8px; width: 100%; }
+        .tab-btn:hover { background-color: var(--sidebar-hover); color: #fff; }
+        .tab-btn.active { background-color: var(--accent-primary); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
+
+        /* Main Workspace Container */
+        .workspace { margin-left: 260px; padding: 40px; width: calc(100% - 260px); padding-bottom: 80px; }
+        .tab-content { display: none; animation: slideUp 0.4s ease-out; }
+        .tab-content.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .page-header { margin-bottom: 30px; }
+        .page-header h2 { font-size: 26px; font-weight: 700; color: #1e293b; letter-spacing: -0.5px; }
+        .page-header p { color: var(--text-muted); margin-top: 4px; font-size: 14px; }
+
+        /* General Forms & Cards styling */
+        .welcome-hero { background: linear-gradient(135deg, #1e293b 0%, #4f46e5 100%); color: white; border-radius: 16px; padding: 40px; margin-bottom: 35px; box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.2); }
+        .welcome-hero h1 { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
+        .welcome-hero p { color: #e2e8f0; font-size: 16px; line-height: 1.6; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 35px; }
+        .stat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); cursor: pointer; transition: all 0.2s; }
+        .stat-card:hover { transform: translateY(-3px); border-color: var(--accent-primary); }
+        .stat-card h4 { font-size: 13px; text-transform: uppercase; color: var(--text-muted); }
+        .stat-card .value { font-size: 24px; font-weight: 700; color: #1e293b; margin: 5px 0; }
+        .stat-card .desc { font-size: 13px; color: var(--text-muted); }
+
+        .form-section-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 25px; }
+        .form-section-card h3 { font-size: 15px; font-weight: 600; color: #1e293b; margin-bottom: 20px; text-transform: uppercase; border-left: 4px solid var(--accent-primary); padding-left: 10px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 13px; font-weight: 600; color: #475569; }
+        .form-group input, .form-group select { padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background-color: #f8fafc; outline: none; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--accent-primary); background-color: #fff; }
+
+        .btn { padding: 10px 20px; font-weight: 600; font-size: 13px; border-radius: 8px; border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn-primary { background: var(--accent-primary); color: #fff; width: 100%; max-width: 320px; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-warning { background: #fef3c7; color: #9a3412; }
+        .btn-danger { background: #fee2e2; color: var(--danger); }
+
+        /* Tables & Relational Grid Configuration */
+        .table-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 15px; }
+        .search-wrapper input { width: 320px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px; outline: none; }
+        .relational-grid { display: grid; grid-template-columns: 1fr; gap: 30px; margin-bottom: 30px; }
+        @media(min-width: 1200px) { .relational-grid { grid-template-columns: 4.5fr 5.5fr; } }
+        .table-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+        .table-card-header { padding: 18px 20px; border-bottom: 1px solid var(--border); background: #f8fafc; }
+        .table-responsive { overflow-x: auto; width: 100%; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+        th { background: #f1f5f9; padding: 12px 14px; font-weight: 600; color: #475569; text-transform: uppercase; font-size: 11px; }
+        td { padding: 12px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+        .badge { padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+        .badge-pass { background-color: #d1fae5; color: #065f46; }
+        .badge-fail { background-color: #fee2e2; color: #991b1b; }
+
+        /* Charts Layout */
+        .section-title { margin: 40px 0 20px; color: #1e293b; font-size: 18px; font-weight: 700; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+        .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+        .chart-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .chart-card h4 { font-size: 14px; font-weight: 600; color: #475569; align-self: flex-start; margin-bottom: 15px; }
+        canvas { max-width: 100% !important; height: 280px !important; width: 100% !important; }
+
+        /* App Footer status component */
+        .app-footer { background-color: #0f172a; color: #94a3b8; text-align: center; padding: 12px 20px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; position: fixed; bottom: 0; left: 0; width: 100%; z-index: 1000; border-top: 1px solid #1e293b; }
+        .footer-brand { color: #f8fafc; font-weight: 600; }
+        .footer-status { display: flex; gap: 20px; }
+        .status-pill { display: flex; align-items: center; gap: 6px; }
+        .status-dot { width: 8px; height: 8px; background-color: var(--success); border-radius: 50%; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-brand">NMS SERMATHAI VASAN <span>COLLEGE Terminal Hub</span></div>
+        <button class="tab-btn active" id="btn-welcome" onclick="switchTab('welcome-screen')">Home Terminal</button>
+        <button class="tab-btn" id="btn-enter" onclick="switchTab('enter-data')">Add / Edit Entry</button>
+        <button class="tab-btn" id="btn-view" onclick="switchTab('view-db'); fetchStudents();">Relational DB View</button>
+        <button class="tab-btn" id="btn-analytics" onclick="switchTab('analytics'); fetchAnalytics();">Analytics Dashboard</button>
+        <button class="tab-btn" id="btn-report" onclick="switchTab('report-card'); populateStudentLookup();">Report Card Generator</button>
+        <button class="tab-btn" id="btn-logs" onclick="switchTab('system-logs'); fetchSystemLogs();">System Log Hub</button>
+    </div>
+
+    <!-- Right Component Workspace -->
+    <div class="workspace">
+        {% include 'home_terminal.html' %}
+        {% include 'ad_edit.html' %}
+        {% include 'relationaldb.html' %}
+        {% include 'dashboard.html' %}
+        {% include 'report_card.html' %}
+        {% include 'system_logs.html' %}
+    </div>
+</div>
+
+<footer class="app-footer">
+    <div class="footer-brand">NMS SERMATHAI VASAN COLLEGE TERMINAL V2.1</div>
+    <div>System Services &copy; 2026. All rights reserved.</div>
+    <div class="footer-status">
+        <div class="status-pill"><div class="status-dot"></div> Relational Engine: Connected</div>
+        <div class="status-pill">SQLite: Active</div>
+    </div>
+</footer>
+
+<script>
+    let chartInstances = {};
+    let cachedStudentsList = [];
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        
+        let tabMap = {
+            'welcome-screen': 'btn-welcome',
+            'enter-data': 'btn-enter', 
+            'view-db': 'btn-view', 
+            'analytics': 'btn-analytics',
+            'report-card': 'btn-report',
+            'system-logs': 'btn-logs'
+        };
+        document.getElementById(tabMap[tabId]).classList.add('active');
+    }
+
+    document.getElementById('studentForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fields = ['student_id', 'name', 'gender', 'department', 'year', 'section', 'maths', 'physics', 'chemistry', 'english', 'cs', 'attendance', 'study_hours', 'assignment', 'internal'];
+        const data = {};
+        fields.forEach(f => data[f] = document.getElementById(f).value);
+
+        const res = await fetch('/api/students', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        if(res.ok) {
+            alert('Success: Student profile saved successfully.');
+            document.getElementById('studentForm').reset();
+            document.getElementById('student_id').disabled = false;
+            document.getElementById('submitFormBtn').innerText = "Commit Student Records";
+        } else {
+            const err = await res.json();
+            alert('Error updating datastore: ' + err.message);
+        }
+    });
+
+    async function fetchStudents() {
+        const res = await fetch('/api/students');
+        cachedStudentsList = await res.json();
+        
+        const demoBody = document.getElementById('demoTableBody');
+        const marksBody = document.getElementById('marksTableBody');
+        
+        demoBody.innerHTML = '';
+        marksBody.innerHTML = '';
+        
+        cachedStudentsList.forEach(s => {
+            const badgeClass = s.result === 'Pass' ? 'badge-pass' : 'badge-fail';
+            
+            demoBody.innerHTML += `<tr>
+                <td>#${s.id}</td>
+                <td><strong>${s.student_id}</strong></td>
+                <td>${s.name}</td>
+                <td>${s.gender}</td>
+                <td>${s.department}</td>
+                <td><button class="btn btn-warning" onclick="loadEditProfile('${s.student_id}')">Edit</button></td>
+            </tr>`;
+            
+            marksBody.innerHTML += `<tr>
+                <td>${s.maths}</td>
+                <td>${s.physics}</td>
+                <td>${s.chemistry}</td>
+                <td>${s.english}</td>
+                <td>${s.cs}</td>
+                <td>${s.average}</td>
+                <td><strong>${s.grade}</strong></td>
+                <td><span class="badge ${badgeClass}">${s.result}</span></td>
+                <td><button class="btn btn-danger" onclick="deleteStudent(${s.id})">Delete</button></td>
+            </tr>`;
+        });
+    }
+
+    function loadEditProfile(studentId) {
+        const match = cachedStudentsList.find(s => s.student_id === studentId);
+        if(!match) return;
+
+        const fields = ['student_id', 'name', 'gender', 'department', 'year', 'section', 'maths', 'physics', 'chemistry', 'english', 'cs', 'attendance', 'study_hours', 'assignment', 'internal'];
+        fields.forEach(f => { document.getElementById(f).value = match[f]; });
+
+        document.getElementById('student_id').disabled = true;
+        document.getElementById('submitFormBtn').innerText = "Update Existing Profile Info";
+        switchTab('enter-data');
+    }
+
+    function filterTables() {
+        const input = document.getElementById("searchInput").value.toUpperCase();
+        const demoRows = document.getElementById("demographicsTable").getElementsByTagName("tr");
+        const marksRows = document.getElementById("marksTable").getElementsByTagName("tr");
+        
+        for (let i = 1; i < demoRows.length; i++) {
+            const idVal = demoRows[i].getElementsByTagName("td")[1]?.textContent || "";
+            const nameVal = demoRows[i].getElementsByTagName("td")[2]?.textContent || "";
+            const combinedStr = idVal + " " + nameVal;
+            
+            if (combinedStr.toUpperCase().indexOf(input) > -1) {
+                demoRows[i].style.display = "";
+                if(marksRows[i]) marksRows[i].style.display = "";
+            } else {
+                demoRows[i].style.display = "none";
+                if(marksRows[i]) marksRows[i].style.display = "none";
+            }
+        }
+    }
+
+    async function deleteStudent(id) {
+        if(confirm("Confirm deletion?")) {
+            await fetch(`/api/students/${id}`, { method: 'DELETE' });
+            fetchStudents(); 
+        }
+    }
+
+    async function deleteAll() {
+        if(confirm("CRITICAL WARNING: Purge all student records?")) {
+            await fetch(`/api/students/all`, { method: 'DELETE' });
+            fetchStudents();
+        }
+    }
+
+    function renderChart(canvasId, type, config) {
+        const ctx = document.getElementById(canvasId);
+        if(!ctx) return;
+        if (chartInstances[canvasId]) chartInstances[canvasId].destroy();
+        chartInstances[canvasId] = new Chart(ctx.getContext('2d'), { type: type, ...config });
+    }
+
+    async function fetchAnalytics() {
+        try {
+            const res = await fetch('/api/analytics');
+            const rawData = await res.json();
+            if (Object.keys(rawData).length === 0) return;
+
+            const d = {
+                bar_subj: rawData.subjects, bar_dept: rawData.departments, bar_grade: rawData.grades, bar_top10: rawData.top_10,
+                pie_passfail: rawData.pass_fail, pie_grade: rawData.grades, pie_dept: rawData.departments,
+                line_year: rawData.line_year, line_monthly: rawData.line_monthly, hist_marks: rawData.hist_marks, hist_att: rawData.hist_att
+            };
+
+            const optionsWithLegend = () => ({ 
+                responsive: true,  MaintainAspectRatio: false, 
+                plugins: { legend: { display: true, position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } } 
+            });
+
+            if (d.bar_subj) renderChart('barSubj', 'bar', { data: { labels: d.bar_subj.labels, datasets: [{ label: 'Average Subject Marks', data: d.bar_subj.data, backgroundColor: '#4f46e5' }] }, options: optionsWithLegend()});
+            if (d.bar_dept) renderChart('barDept', 'bar', { data: { labels: d.bar_dept.labels, datasets: [{ label: 'Department Average Score', data: d.bar_dept.data, backgroundColor: '#10b981' }] }, options: optionsWithLegend()});
+            if (d.bar_grade) renderChart('barGrade', 'bar', { data: { labels: d.bar_grade.labels, datasets: [{ label: 'Total Class Counts', data: d.bar_grade.data, backgroundColor: '#f59e0b' }] }, options: optionsWithLegend()});
+            if (d.bar_top10) renderChart('barTop10', 'bar', { data: { labels: d.bar_top10.labels, datasets: [{ label: 'Aggregate Cumulative Points', data: d.bar_top10.data, backgroundColor: '#8b5cf6' }] }, options: { ...optionsWithLegend(), indexAxis: 'y' }}); 
+            if (d.pie_passfail) renderChart('piePassFail', 'pie', { data: { labels: ['Pass Count', 'Fail Count'], datasets: [{ data: d.pie_passfail, backgroundColor: ['#10b981', '#ef4444'] }] }, options: optionsWithLegend()});
+            if (d.pie_grade) renderChart('pieGrade', 'pie', { data: { labels: d.pie_grade.labels, datasets: [{ data: d.pie_grade.data, backgroundColor: ['#3b82f6','#10b981','#f59e0b','#f97316','#ef4444','#6b7280'] }] }, options: optionsWithLegend()});
+            if (d.pie_dept) renderChart('pieDept', 'pie', { data: { labels: d.pie_dept.labels, datasets: [{ data: d.pie_dept.data, backgroundColor: ['#8b5cf6','#ec4899','#14b8a6','#f59e0b','#3b82f6'] }] }, options: optionsWithLegend()});
+            if (d.line_year) renderChart('lineYear', 'line', { data: { labels: d.line_year.labels, datasets: [{ label: 'Year Cohort Average Progression', data: d.line_year.data, borderColor: '#ec4899', tension: 0.2, fill: false }] }, options: optionsWithLegend()});
+            if (d.line_monthly) renderChart('lineMonthly', 'line', { data: { labels: d.line_monthly.labels, datasets: [{ label: 'Simulated Monthly Performance Index', data: d.line_monthly.data, borderColor: '#3b82f6', tension: 0.2, fill: false }] }, options: optionsWithLegend()});
+
+            const histOptions = { scales: { x: { title: {display: true, text: 'Range Interval'} }, y: { beginAtZero: true } }, plugins: { legend: { display: true, position: 'top' } } };
+            if (d.hist_marks) renderChart('histMarks', 'bar', { data: { labels: d.hist_marks.labels, datasets: [{ label: 'Student Frequency per Grade Range', data: d.hist_marks.data, backgroundColor: '#3b82f6', barPercentage: 1, categoryPercentage: 1 }] }, options: histOptions});
+            if (d.hist_att) renderChart('histAtt', 'bar', { data: { labels: d.hist_att.labels, datasets: [{ label: 'Attendance Frequency Ranges', data: d.hist_att.data, backgroundColor: '#10b981', barPercentage: 1, categoryPercentage: 1 }] }, options: histOptions});
+        } catch(e) { console.error("Analytics rendering error:", e); }
+    }
+    async function populateStudentLookup() {
+    // If cache is empty, fetch first
+    if (cachedStudentsList.length === 0) {
+        const res = await fetch('/api/students');
+        cachedStudentsList = await res.json();
+    }
+    
+    const selector = document.getElementById('reportCardSelect');
+    selector.innerHTML = '<option value="">-- Choose Student ID --</option>';
+    
+    cachedStudentsList.forEach(s => {
+        selector.innerHTML += `<option value="${s.student_id}">${s.student_id} - ${s.name}</option>`;
+    });
+}
+
+function generateReportCardView() {
+    const selectedId = document.getElementById('reportCardSelect').value;
+    const pane = document.getElementById('reportCardPrintArea');
+    
+    if(!selectedId) {
+        pane.style.display = 'none';
+        return;
+    }
+    
+    const match = cachedStudentsList.find(s => s.student_id === selectedId);
+    if(!match) return;
+    
+    // Update Demographics Text
+    document.getElementById('rcName').innerText = match.name;
+    document.getElementById('rcId').innerText = match.student_id;
+    document.getElementById('rcGender').innerText = match.gender;
+    document.getElementById('rcDept').innerText = match.department;
+    document.getElementById('rcYear').innerText = match.year + " Year";
+    document.getElementById('rcSection').innerText = match.section;
+    
+    // Update Marks Cells
+    document.getElementById('rcMath').innerText = match.maths;
+    document.getElementById('rcPhy').innerText = match.physics;
+    document.getElementById('rcChem').innerText = match.chemistry;
+    document.getElementById('rcEng').innerText = match.english;
+    document.getElementById('rcCs').innerText = match.cs;
+    
+    // Update Metrics Summary Row
+    document.getElementById('rcTotal').innerText = match.total;
+    document.getElementById('rcAvg').innerText = match.average + "%";
+    document.getElementById('rcGrade').innerText = match.grade;
+    
+    // Status Badge Customization Rules
+    const badge = document.getElementById('rcStatusBadge');
+    badge.innerText = match.result;
+    if(match.result === 'Pass') {
+        badge.className = 'badge badge-pass';
+    } else {
+        badge.className = 'badge badge-fail';
+    }
+    
+    // Update KPI metrics
+    document.getElementById('rcAttendance').innerText = match.attendance + "%";
+    document.getElementById('rcStudyHours').innerText = match.study_hours + " hrs/wk";
+    document.getElementById('rcAssignment').innerText = match.assignment;
+    document.getElementById('rcInternal').innerText = match.internal;
+    
+    pane.style.display = 'block';
+}
+
+function printReportCard() {
+    const printContents = document.getElementById('reportCardPrintArea').innerHTML;
+    const originalContents = document.body.innerHTML;
+    
+    // Temporal replacement for a clean window print frame layout
+    document.body.innerHTML = `<div style="padding: 40px; background:#fff; color:#000;">${printContents}</div>`;
+    window.print();
+    document.body.innerHTML = originalContents;
+    window.location.reload(); // Refresh context bindings back cleanly
+}
+async function fetchSystemLogs() {
+    const res = await fetch('/api/system/logs');
+    const logs = await res.json();
+    const consoleArea = document.getElementById('systemTerminalConsole');
+    
+    if(logs.length === 0) {
+        consoleArea.innerHTML = `<div style="color:var(--text-muted);">[SYSTEM] No active runtime entries detected in data stores.</div>`;
+        return;
+    }
+    
+    consoleArea.innerHTML = logs.map(line => {
+        let color = '#38bdf8'; // Info cyan
+        if(line.includes('ERROR') || line.includes('exists')) color = '#f87171'; // Error red
+        if(line.includes('DELETE')) color = '#fbcfe8'; // Warn purple
+        
+        return `<div style="margin-bottom:6px; color:${color}; font-family:monospace; font-size:12px;">&gt; ${line}</div>`;
+    }).join('');
+}
+</script>
+</body>
+</html>

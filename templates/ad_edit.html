@@ -1,0 +1,68 @@
+<div id="enter-data" class="tab-content">
+    <div class="page-header">
+        <h2>Student Record Registry</h2>
+        <p>Register profiles or edit loaded entry credentials securely inside the database storage tables.</p>
+    </div>
+    <form id="studentForm">
+        <div class="form-section-card">
+            <h3>Demographics & Identifiers</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Student ID Reference</label>
+                    <input type="text" id="student_id" placeholder="e.g. STU1002" required>
+                </div>
+                <div class="form-group"><label>Full Name</label><input type="text" id="name" placeholder="John Doe" required></div>
+                <div class="form-group">
+                    <label>Gender Identifier</label>
+                    <select id="gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Department Assigned</label>
+                    <select id="department">
+                        <option value="CSE">Computer Science (CSE)</option>
+                        <option value="IT">Information Tech (IT)</option>
+                        <option value="ECE">Electronics (ECE)</option>
+                        <option value="EEE">Electrical (EEE)</option>
+                        <option value="Mechanical">Mechanical</option>
+                        <option value="Civil">Civil</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Academic Year</label>
+                    <select id="year">
+                        <option value="1st">1st Year</option>
+                        <option value="2nd">2nd Year</option>
+                        <option value="3rd">3rd Year</option>
+                        <option value="4th">4th Year</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Section</label><input type="text" id="section" placeholder="A" required></div>
+            </div>
+        </div>
+
+        <div class="form-section-card">
+            <h3>Core Subject Academic Marks (Max: 100)</h3>
+            <div class="form-grid">
+                <div class="form-group"><label>Mathematics</label><input type="number" id="maths" required min="0" max="100"></div>
+                <div class="form-group"><label>Physics</label><input type="number" id="physics" required min="0" max="100"></div>
+                <div class="form-group"><label>Chemistry</label><input type="number" id="chemistry" required min="0" max="100"></div>
+                <div class="form-group"><label>English Literature</label><input type="number" id="english" required min="0" max="100"></div>
+                <div class="form-group"><label>Computer Science</label><input type="number" id="cs" required min="0" max="100"></div>
+            </div>
+        </div>
+
+        <div class="form-section-card">
+            <h3>Continuous Assessment Indicators</h3>
+            <div class="form-grid">
+                <div class="form-group"><label>Overall Attendance (%)</label><input type="number" id="attendance" required min="0" max="100"></div>
+                <div class="form-group"><label>Weekly Study Hours</label><input type="number" id="study_hours" required min="0"></div>
+                <div class="form-group"><label>Assignment Performance</label><input type="number" id="assignment" required min="0"></div>
+                <div class="form-group"><label>Internal Test Metrics</label><input type="number" id="internal" required min="0"></div>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitFormBtn">Commit Student Records</button>
+    </form>
+</div>

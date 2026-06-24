@@ -1,0 +1,60 @@
+<div id="welcome-screen" class="tab-content active">
+    <div class="welcome-hero">
+        <h1>Welcome to NMS Sermathai Vasan College</h1>
+        <p>An enterprise platform built for keeping track of academic scores, demographic profiles, and analytics tracking.</p>
+    </div>
+    
+    <div class="page-header">
+        <h2>Quick Access Terminal Workspace</h2>
+        <p>Select any shortcut to switch active workflows.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 24px;">
+        
+        <div class="stat-card" style="border-left: 4px solid var(--accent-primary);" onclick="switchTab('view-db'); fetchStudents();">
+            <h4 style="color: var(--accent-primary);">Core Storage Matrix</h4>
+            <div class="value">Database View</div>
+            <div class="desc">Review split-ledger schemas connected via relational foreign keys.</div>
+        </div>
+        
+        <div class="stat-card" style="border-left: 4px solid var(--accent-primary);" onclick="switchTab('report-card'); populateStudentLookup();">
+            <h4 style="color: var(--accent-primary);">Documentation Hub</h4>
+            <div class="value">Report Cards</div>
+            <div class="desc">Compile individual student performance transcripts and print report summaries.</div>
+        </div>
+
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 35px;">
+        
+        <div class="stat-card" onclick="switchTab('enter-data')">
+            <h4>Registration Hub</h4>
+            <div class="value">Onboard Data</div>
+            <div class="desc">Register profiles or overwrite existing records.</div>
+        </div>
+        
+        <div class="stat-card" onclick="switchTab('analytics'); fetchAnalytics();">
+            <h4>Calculations Terminal</h4>
+            <div class="value">Analytics Engine</div>
+            <div class="desc">Generate metrics, scatter parameters, and track student success charts.</div>
+        </div>
+
+    </div>
+    <div style="margin-bottom: 35px;">
+        <div class="stat-card" style="border-left: 4px solid var(--warning); display: flex; justify-content: space-between; align-items: center;" onclick="switchTab('system-logs'); fetchSystemLogs();">
+            <div>
+                <h4 style="color: var(--warning);">Security & Audit Core</h4>
+                <div class="value" style="font-size: 20px; margin-top:2px;">Operational Log Monitor</div>
+                <div class="desc">Inspect automated operational audit logs, transaction trace trails, and engine warnings.</div>
+            </div>
+            <span style="font-size: 24px; color: var(--warning); font-family: monospace;">&gt;</span>
+        </div>
+    </div>
+
+    <div class="form-section-card">
+        <h3>System Operating Summary</h3>
+        <p style="font-size: 14px; line-height: 1.6; color: var(--text-main);">
+            This terminal environment targets a dual-table schema isolating primary demographics records from downstream performance attributes. Row deletions applied to student structures execute immediate cascade-clears matching the <code>student_id</code> assignment index.
+        </p>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+<div id="view-db" class="tab-content">
+    <div class="page-header">
+        <h2>Relational Master View</h2>
+        <p>Real-time relational views displaying core identities matched across database foreign key tables.</p>
+    </div>
+    <div class="table-toolbar">
+        <div class="search-wrapper">
+            <input type="text" id="searchInput" onkeyup="filterTables()" placeholder="Search identifier query match...">
+        </div>
+        <button class="btn btn-danger" onclick="deleteAll()">Purge Master Relational Records</button>
+    </div>
+
+    <div class="relational-grid">
+        <div class="table-card">
+            <div class="table-card-header"><h3>Primary Student Register</h3></div>
+            <div class="table-responsive">
+                <table id="demographicsTable">
+                    <thead>
+                        <tr>
+                            <th>Sys ID</th>
+                            <th>Student ID</th>
+                            <th>Full Name</th>
+                            <th>Gender</th>
+                            <th>Dept</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="demoTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-card-header"><h3>Subject Performance Ledger</h3></div>
+            <div class="table-responsive">
+                <table id="marksTable">
+                    <thead>
+                        <tr>
+                            <th>Math</th>
+                            <th>Phy</th>
+                            <th>Chem</th>
+                            <th>Eng</th>
+                            <th>CS</th>
+                            <th>Avg</th>
+                            <th>Grade</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marksTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

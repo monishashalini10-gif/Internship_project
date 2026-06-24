@@ -1,0 +1,182 @@
+2026-06-23 12:19:19,153 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:5012
+2026-06-23 12:19:19,153 - [33mPress CTRL+C to quit[0m
+2026-06-23 12:19:19,156 -  * Restarting with stat
+2026-06-23 12:19:20,039 -  * Debugger is active!
+2026-06-23 12:19:20,043 -  * Debugger PIN: 130-029-853
+2026-06-23 12:19:22,858 - 127.0.0.1 - - [23/Jun/2026 12:19:22] "GET / HTTP/1.1" 200 -
+2026-06-23 12:19:46,525 - 127.0.0.1 - - [23/Jun/2026 12:19:46] "[35m[1mPOST /api/students HTTP/1.1[0m" 201 -
+2026-06-23 12:19:50,911 - 127.0.0.1 - - [23/Jun/2026 12:19:50] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:19:58,322 - 127.0.0.1 - - [23/Jun/2026 12:19:58] "[35m[1mPOST /api/students HTTP/1.1[0m" 201 -
+2026-06-23 12:20:03,296 - 127.0.0.1 - - [23/Jun/2026 12:20:03] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:20:08,213 - 127.0.0.1 - - [23/Jun/2026 12:20:08] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:20:11,751 - 127.0.0.1 - - [23/Jun/2026 12:20:11] "[35m[1mPOST /api/students HTTP/1.1[0m" 201 -
+2026-06-23 12:20:14,134 - 127.0.0.1 - - [23/Jun/2026 12:20:14] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 12:20:31,937 - 127.0.0.1 - - [23/Jun/2026 12:20:31] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:20:50,477 - 127.0.0.1 - - [23/Jun/2026 12:20:50] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 12:21:13,854 - 127.0.0.1 - - [23/Jun/2026 12:21:13] "[35m[1mPOST /api/students HTTP/1.1[0m" 201 -
+2026-06-23 12:21:16,157 - 127.0.0.1 - - [23/Jun/2026 12:21:16] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:21:20,576 - 127.0.0.1 - - [23/Jun/2026 12:21:20] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 12:21:45,252 - 127.0.0.1 - - [23/Jun/2026 12:21:45] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:21:53,504 - 127.0.0.1 - - [23/Jun/2026 12:21:53] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:22:03,453 - 127.0.0.1 - - [23/Jun/2026 12:22:03] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 12:24:17,924 -  * Detected change in 'C:\\Users\\User\\OneDrive\\Desktop\\student_management\\app.py', reloading
+2026-06-23 12:24:18,010 -  * Restarting with stat
+2026-06-23 12:24:20,163 -  * Debugger is active!
+2026-06-23 12:24:20,171 -  * Debugger PIN: 130-029-853
+2026-06-23 12:24:34,908 - 127.0.0.1 - - [23/Jun/2026 12:24:34] "GET / HTTP/1.1" 200 -
+2026-06-23 12:25:07,338 - 127.0.0.1 - - [23/Jun/2026 12:25:07] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:25:08,255 - 127.0.0.1 - - [23/Jun/2026 12:25:08] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 12:26:16,035 -  * Detected change in 'C:\\Users\\User\\OneDrive\\Desktop\\student_management\\app.py', reloading
+2026-06-23 12:26:16,169 -  * Restarting with stat
+2026-06-23 12:26:17,905 -  * Debugger is active!
+2026-06-23 12:26:17,916 -  * Debugger PIN: 130-029-853
+2026-06-23 12:26:21,448 - 127.0.0.1 - - [23/Jun/2026 12:26:21] "GET / HTTP/1.1" 200 -
+2026-06-23 12:35:03,102 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:5012
+2026-06-23 12:35:03,103 - [33mPress CTRL+C to quit[0m
+2026-06-23 12:35:03,108 -  * Restarting with stat
+2026-06-23 12:35:03,752 -  * Debugger is active!
+2026-06-23 12:35:03,758 -  * Debugger PIN: 130-029-853
+2026-06-23 12:35:09,797 - 127.0.0.1 - - [23/Jun/2026 12:35:09] "GET / HTTP/1.1" 200 -
+2026-06-23 12:35:36,788 - 127.0.0.1 - - [23/Jun/2026 12:35:36] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:35:39,416 - 127.0.0.1 - - [23/Jun/2026 12:35:39] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 12:36:18,434 - 127.0.0.1 - - [23/Jun/2026 12:36:18] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:36:21,245 - 127.0.0.1 - - [23/Jun/2026 12:36:21] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 12:39:05,604 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:5012
+2026-06-23 12:39:05,604 - [33mPress CTRL+C to quit[0m
+2026-06-23 12:39:05,607 -  * Restarting with stat
+2026-06-23 12:39:06,587 -  * Debugger is active!
+2026-06-23 12:39:06,596 -  * Debugger PIN: 130-029-853
+2026-06-23 12:39:08,104 - 127.0.0.1 - - [23/Jun/2026 12:39:08] "GET / HTTP/1.1" 200 -
+2026-06-23 12:39:16,858 - 127.0.0.1 - - [23/Jun/2026 12:39:16] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:39:17,735 - 127.0.0.1 - - [23/Jun/2026 12:39:17] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 12:40:41,409 - 127.0.0.1 - - [23/Jun/2026 12:40:41] "GET / HTTP/1.1" 200 -
+2026-06-23 12:43:01,214 - 127.0.0.1 - - [23/Jun/2026 12:43:01] "GET / HTTP/1.1" 200 -
+2026-06-23 12:43:02,360 - 127.0.0.1 - - [23/Jun/2026 12:43:02] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:43:23,999 - 127.0.0.1 - - [23/Jun/2026 12:43:23] "GET / HTTP/1.1" 200 -
+2026-06-23 12:43:29,793 - 127.0.0.1 - - [23/Jun/2026 12:43:29] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:43:31,799 - 127.0.0.1 - - [23/Jun/2026 12:43:31] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 12:43:50,507 - 127.0.0.1 - - [23/Jun/2026 12:43:50] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:43:51,508 - 127.0.0.1 - - [23/Jun/2026 12:43:51] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 12:44:39,427 - 127.0.0.1 - - [23/Jun/2026 12:44:39] "GET / HTTP/1.1" 200 -
+2026-06-23 12:44:43,653 - 127.0.0.1 - - [23/Jun/2026 12:44:43] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:45:35,383 - 127.0.0.1 - - [23/Jun/2026 12:45:35] "GET / HTTP/1.1" 200 -
+2026-06-23 12:45:39,534 - 127.0.0.1 - - [23/Jun/2026 12:45:39] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:45:48,100 - 127.0.0.1 - - [23/Jun/2026 12:45:48] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 12:45:50,312 - 127.0.0.1 - - [23/Jun/2026 12:45:50] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:45:56,395 - 127.0.0.1 - - [23/Jun/2026 12:45:56] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:46:02,486 - 127.0.0.1 - - [23/Jun/2026 12:46:02] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:46:16,425 - 127.0.0.1 - - [23/Jun/2026 12:46:16] "GET / HTTP/1.1" 200 -
+2026-06-23 12:47:08,028 - 127.0.0.1 - - [23/Jun/2026 12:47:08] "GET / HTTP/1.1" 200 -
+2026-06-23 12:47:27,802 - 127.0.0.1 - - [23/Jun/2026 12:47:27] "GET / HTTP/1.1" 200 -
+2026-06-23 12:47:42,536 - 127.0.0.1 - - [23/Jun/2026 12:47:42] "GET / HTTP/1.1" 200 -
+2026-06-23 12:47:53,719 - 127.0.0.1 - - [23/Jun/2026 12:47:53] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:48:00,361 - 127.0.0.1 - - [23/Jun/2026 12:48:00] "GET / HTTP/1.1" 200 -
+2026-06-23 12:48:46,584 - 127.0.0.1 - - [23/Jun/2026 12:48:46] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:49:17,920 - 127.0.0.1 - - [23/Jun/2026 12:49:17] "GET / HTTP/1.1" 200 -
+2026-06-23 12:51:10,618 - 127.0.0.1 - - [23/Jun/2026 12:51:10] "GET / HTTP/1.1" 200 -
+2026-06-23 12:51:24,146 - 127.0.0.1 - - [23/Jun/2026 12:51:24] "GET / HTTP/1.1" 200 -
+2026-06-23 12:51:57,256 - 127.0.0.1 - - [23/Jun/2026 12:51:57] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:51:59,874 - 127.0.0.1 - - [23/Jun/2026 12:51:59] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 12:52:57,950 - 127.0.0.1 - - [23/Jun/2026 12:52:57] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 12:53:11,118 - 127.0.0.1 - - [23/Jun/2026 12:53:11] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 15:58:35,038 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:5012
+2026-06-23 15:58:35,041 - [33mPress CTRL+C to quit[0m
+2026-06-23 15:58:35,049 -  * Restarting with stat
+2026-06-23 15:58:38,254 -  * Debugger is active!
+2026-06-23 15:58:38,271 -  * Debugger PIN: 401-803-026
+2026-06-23 15:58:41,347 - 127.0.0.1 - - [23/Jun/2026 15:58:41] "GET / HTTP/1.1" 200 -
+2026-06-23 15:59:18,801 - 127.0.0.1 - - [23/Jun/2026 15:59:18] "GET / HTTP/1.1" 200 -
+2026-06-23 15:59:46,565 - 127.0.0.1 - - [23/Jun/2026 15:59:46] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 15:59:51,829 - 127.0.0.1 - - [23/Jun/2026 15:59:51] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 16:04:52,689 -  * Detected change in 'C:\\Users\\User\\OneDrive\\Desktop\\student_management\\app.py', reloading
+2026-06-23 16:04:52,794 -  * Restarting with stat
+2026-06-23 16:04:54,061 -  * Debugger is active!
+2026-06-23 16:04:54,074 -  * Debugger PIN: 401-803-026
+2026-06-23 16:05:01,708 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:5012
+2026-06-23 16:05:01,709 - [33mPress CTRL+C to quit[0m
+2026-06-23 16:05:01,714 -  * Restarting with stat
+2026-06-23 16:05:02,477 -  * Debugger is active!
+2026-06-23 16:05:02,486 -  * Debugger PIN: 401-803-026
+2026-06-23 16:05:08,702 - 127.0.0.1 - - [23/Jun/2026 16:05:08] "GET / HTTP/1.1" 200 -
+2026-06-23 16:05:13,852 - 127.0.0.1 - - [23/Jun/2026 16:05:13] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:05:40,589 - 127.0.0.1 - - [23/Jun/2026 16:05:40] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 16:06:05,545 - 127.0.0.1 - - [23/Jun/2026 16:06:05] "GET / HTTP/1.1" 200 -
+2026-06-23 16:07:46,494 - 127.0.0.1 - - [23/Jun/2026 16:07:46] "GET / HTTP/1.1" 200 -
+2026-06-23 16:08:14,341 - 127.0.0.1 - - [23/Jun/2026 16:08:14] "GET / HTTP/1.1" 200 -
+2026-06-23 16:08:23,836 - 127.0.0.1 - - [23/Jun/2026 16:08:23] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:27,511 - 127.0.0.1 - - [23/Jun/2026 16:08:27] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:28,621 - 127.0.0.1 - - [23/Jun/2026 16:08:28] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:29,346 - 127.0.0.1 - - [23/Jun/2026 16:08:29] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:29,647 - 127.0.0.1 - - [23/Jun/2026 16:08:29] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:29,708 - 127.0.0.1 - - [23/Jun/2026 16:08:29] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:31,761 - 127.0.0.1 - - [23/Jun/2026 16:08:31] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:32,718 - 127.0.0.1 - - [23/Jun/2026 16:08:32] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:32,930 - 127.0.0.1 - - [23/Jun/2026 16:08:32] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:33,111 - 127.0.0.1 - - [23/Jun/2026 16:08:33] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:33,395 - 127.0.0.1 - - [23/Jun/2026 16:08:33] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:33,667 - 127.0.0.1 - - [23/Jun/2026 16:08:33] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:33,933 - 127.0.0.1 - - [23/Jun/2026 16:08:33] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:35,681 - 127.0.0.1 - - [23/Jun/2026 16:08:35] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:36,923 - 127.0.0.1 - - [23/Jun/2026 16:08:36] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:37,283 - 127.0.0.1 - - [23/Jun/2026 16:08:37] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:08:45,399 - 127.0.0.1 - - [23/Jun/2026 16:08:45] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 16:41:19,252 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:5012
+2026-06-23 16:41:19,253 - [33mPress CTRL+C to quit[0m
+2026-06-23 16:41:19,256 -  * Restarting with stat
+2026-06-23 16:41:20,728 -  * Debugger is active!
+2026-06-23 16:41:20,742 -  * Debugger PIN: 401-803-026
+2026-06-23 16:41:29,327 - 127.0.0.1 - - [23/Jun/2026 16:41:29] "GET / HTTP/1.1" 200 -
+2026-06-23 16:41:33,976 - 127.0.0.1 - - [23/Jun/2026 16:41:33] "GET /api/system/logs HTTP/1.1" 200 -
+2026-06-23 16:42:13,044 - 127.0.0.1 - - [23/Jun/2026 16:42:13] "[35m[1mPOST /api/students HTTP/1.1[0m" 201 -
+2026-06-23 16:42:53,759 - 127.0.0.1 - - [23/Jun/2026 16:42:53] "[35m[1mPOST /api/students HTTP/1.1[0m" 201 -
+2026-06-23 16:42:56,015 - 127.0.0.1 - - [23/Jun/2026 16:42:56] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 16:42:58,864 - 127.0.0.1 - - [23/Jun/2026 16:42:58] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 16:43:01,258 - 127.0.0.1 - - [23/Jun/2026 16:43:01] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 16:43:46,891 - 127.0.0.1 - - [23/Jun/2026 16:43:46] "[35m[1mPOST /api/students HTTP/1.1[0m" 201 -
+2026-06-23 16:44:33,528 - 127.0.0.1 - - [23/Jun/2026 16:44:33] "[35m[1mPOST /api/students HTTP/1.1[0m" 201 -
+2026-06-23 16:44:42,970 - 127.0.0.1 - - [23/Jun/2026 16:44:42] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-23 16:45:05,814 - 127.0.0.1 - - [23/Jun/2026 16:45:05] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 17:15:51,945 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:5012
+2026-06-23 17:15:51,946 - [33mPress CTRL+C to quit[0m
+2026-06-23 17:15:51,952 -  * Restarting with stat
+2026-06-23 17:15:52,719 -  * Debugger is active!
+2026-06-23 17:15:52,728 -  * Debugger PIN: 401-803-026
+2026-06-23 17:15:56,944 - 127.0.0.1 - - [23/Jun/2026 17:15:56] "GET / HTTP/1.1" 200 -
+2026-06-23 17:16:04,601 - 127.0.0.1 - - [23/Jun/2026 17:16:04] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 17:16:10,854 - 127.0.0.1 - - [23/Jun/2026 17:16:10] "DELETE /api/students/1 HTTP/1.1" 200 -
+2026-06-23 17:16:11,176 - 127.0.0.1 - - [23/Jun/2026 17:16:11] "GET /api/students HTTP/1.1" 200 -
+2026-06-23 17:16:13,098 - 127.0.0.1 - - [23/Jun/2026 17:16:13] "GET / HTTP/1.1" 200 -
+2026-06-23 17:16:28,025 - 127.0.0.1 - - [23/Jun/2026 17:16:28] "GET / HTTP/1.1" 200 -
+2026-06-23 17:16:45,684 -  * Detected change in 'C:\\Users\\User\\OneDrive\\Desktop\\student_management\\calculations.py', reloading
+2026-06-23 17:16:45,758 -  * Restarting with stat
+2026-06-23 17:16:46,408 -  * Debugger is active!
+2026-06-23 17:16:46,414 -  * Debugger PIN: 401-803-026
+2026-06-23 17:17:03,740 -  * Detected change in 'C:\\Users\\User\\OneDrive\\Desktop\\student_management\\calculations.py', reloading
+2026-06-23 17:17:03,884 -  * Restarting with stat
+2026-06-23 17:17:04,804 -  * Debugger is active!
+2026-06-23 17:17:04,811 -  * Debugger PIN: 401-803-026
+2026-06-24 19:26:50,708 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:5012
+2026-06-24 19:26:50,709 - [33mPress CTRL+C to quit[0m
+2026-06-24 19:26:50,712 -  * Restarting with stat
+2026-06-24 19:26:51,118 -  * Debugger is active!
+2026-06-24 19:26:51,123 -  * Debugger PIN: 934-498-951
+2026-06-24 19:27:24,398 - 127.0.0.1 - - [24/Jun/2026 19:27:24] "GET / HTTP/1.1" 200 -
+2026-06-24 19:27:24,800 - 127.0.0.1 - - [24/Jun/2026 19:27:24] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-06-24 19:27:31,020 - 127.0.0.1 - - [24/Jun/2026 19:27:31] "GET /api/students HTTP/1.1" 200 -
+2026-06-24 19:27:38,425 - 127.0.0.1 - - [24/Jun/2026 19:27:38] "GET /api/analytics HTTP/1.1" 200 -
+2026-06-24 19:50:45,073 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:5012
+2026-06-24 19:50:45,073 - [33mPress CTRL+C to quit[0m
+2026-06-24 19:50:45,074 -  * Restarting with stat
+2026-06-24 19:50:45,362 -  * Debugger is active!
+2026-06-24 19:50:45,366 -  * Debugger PIN: 934-498-951
+2026-06-24 19:50:49,303 - 127.0.0.1 - - [24/Jun/2026 19:50:49] "GET / HTTP/1.1" 200 -
+2026-06-24 19:50:49,893 - 127.0.0.1 - - [24/Jun/2026 19:50:49] "GET / HTTP/1.1" 200 -

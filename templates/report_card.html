@@ -1,0 +1,89 @@
+<div id="report-card" class="tab-content">
+    <div class="page-header">
+        <h2>Digital Report Card Generator</h2>
+        <p>Instantly compile summary files, review subject balances, and print academic terminal transcripts.</p>
+    </div>
+
+    <div class="form-section-card">
+        <h3>Target Profile Matrix Look-up</h3>
+        <div style="display: flex; gap: 15px; align-items: center; max-width: 600px;">
+            <div class="form-group" style="flex: 1;">
+                <label for="reportCardSelect">Search Profile Record ID</label>
+                <select id="reportCardSelect" onchange="generateReportCardView()" style="width: 100%;">
+                    <option value="">-- Choose Student ID --</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div id="reportCardPrintArea" class="form-section-card" style="display: none; background: #ffffff; border: 2px solid #cbd5e1; padding: 35px; border-radius: 16px;">
+        
+        <div style="display: flex; justify-content: space-between; border-bottom: 3px double var(--border); padding-bottom: 20px; margin-bottom: 25px;">
+            <div>
+                <h2 style="color: #0f172a; font-size: 24px; font-weight: 800;">NMS SERMATHAI VASAN COLLEGE</h2>
+                <p style="color: var(--text-muted); font-size: 13px; font-weight: 500; margin-top: 2px;">Institutional Academic Progress Summary Card</p>
+            </div>
+            <div style="text-align: right;">
+                <span id="rcStatusBadge" class="badge">STATUS</span>
+            </div>
+        </div>
+
+        <h4 style="font-size: 13px; text-transform: uppercase; color: var(--accent-primary); letter-spacing: 0.5px; margin-bottom: 12px; font-weight: 700;">I. Administrative Profile Mappings</h4>
+        <div class="form-grid" style="grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; background: #f8fafc; padding: 15px; border-radius: 8px;">
+            <div style="font-size: 13px;"><strong>Full Name:</strong> <span id="rcName" style="color:#1e293b;">-</span></div>
+            <div style="font-size: 13px;"><strong>Student ID:</strong> <span id="rcId" style="color:#1e293b; font-weight: 700;">-</span></div>
+            <div style="font-size: 13px;"><strong>Gender:</strong> <span id="rcGender" style="color:#1e293b;">-</span></div>
+            <div style="font-size: 13px;"><strong>Department:</strong> <span id="rcDept" style="color:#1e293b;">-</span></div>
+            <div style="font-size: 13px;"><strong>Academic Year:</strong> <span id="rcYear" style="color:#1e293b;">-</span></div>
+            <div style="font-size: 13px;"><strong>Class Section:</strong> <span id="rcSection" style="color:#1e293b;">-</span></div>
+        </div>
+
+        <h4 style="font-size: 13px; text-transform: uppercase; color: var(--accent-primary); letter-spacing: 0.5px; margin-bottom: 12px; font-weight: 700;">II. Subject Performance Matrix</h4>
+        <div class="table-card" style="margin-bottom: 30px; border-radius: 8px;">
+            <table style="width: 100%;">
+                <thead>
+                    <tr>
+                        <th style="padding: 10px;">Mathematics</th>
+                        <th style="padding: 10px;">Physics</th>
+                        <th style="padding: 10px;">Chemistry</th>
+                        <th style="padding: 10px;">English</th>
+                        <th style="padding: 10px;">Computer Sci</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="text-align: left; font-size: 15px; font-weight: 600; color: #1e293b;">
+                        <td id="rcMath" style="padding: 14px 10px;">-</td>
+                        <td id="rcPhy" style="padding: 14px 10px;">-</td>
+                        <td id="rcChem" style="padding: 14px 10px;">-</td>
+                        <td id="rcEng" style="padding: 14px 10px;">-</td>
+                        <td id="rcCs" style="padding: 14px 10px;">-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 30px;">
+            <div>
+                <h4 style="font-size: 13px; text-transform: uppercase; color: var(--accent-primary); letter-spacing: 0.5px; margin-bottom: 10px; font-weight: 700;">III. Academic Totals Summary</h4>
+                <div style="background: #fdfdfd; border: 1px solid var(--border); padding: 15px; border-radius: 8px; font-size: 13px; display: flex; flex-direction: column; gap: 8px;">
+                    <div style="display: flex; justify-content: space-between;"><span>Cumulative Marks Total:</span> <strong id="rcTotal" style="color:#1e293b;">-</strong></div>
+                    <div style="display: flex; justify-content: space-between;"><span>Calculated Mean Score:</span> <strong id="rcAvg" style="color:#1e293b;">-</strong></div>
+                    <div style="display: flex; justify-content: space-between;"><span>Terminal Evaluation Grade:</span> <strong id="rcGrade" style="color: var(--accent-primary); font-size: 15px;">-</strong></div>
+                </div>
+            </div>
+            <div>
+                <h4 style="font-size: 13px; text-transform: uppercase; color: var(--accent-primary); letter-spacing: 0.5px; margin-bottom: 10px; font-weight: 700;">IV. Continuous Assessment Ledger</h4>
+                <div style="background: #fdfdfd; border: 1px solid var(--border); padding: 15px; border-radius: 8px; font-size: 13px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div><span style="color: var(--text-muted); display:block; font-size:11px;">ATTENDANCE VALUE</span> <strong id="rcAttendance" style="color:#1e293b; font-size:14px;">-</strong></div>
+                    <div><span style="color: var(--text-muted); display:block; font-size:11px;">STUDY DURATION</span> <strong id="rcStudyHours" style="color:#1e293b; font-size:14px;">-</strong></div>
+                    <div><span style="color: var(--text-muted); display:block; font-size:11px;">ASSIGNMENTS AVG</span> <strong id="rcAssignment" style="color:#1e293b; font-size:14px;">-</strong></div>
+                    <div><span style="color: var(--text-muted); display:block; font-size:11px;">INTERNAL FINALS</span> <strong id="rcInternal" style="color:#1e293b; font-size:14px;">-</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: right; border-top: 1px solid var(--border); padding-top: 20px;">
+            <button class="btn btn-primary" onclick="printReportCard()" style="max-width: 220px;">Print Student Transcript</button>
+        </div>
+    </div>
+</div>
